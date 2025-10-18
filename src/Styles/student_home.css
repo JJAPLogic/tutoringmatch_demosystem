@@ -1,0 +1,368 @@
+/* ====== GENERAL RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden; /* Prevent whole page scrolling */
+    background-color: #f6f8fa;
+    color: #333;
+}
+
+/* ====== MAIN LAYOUT ====== */
+body {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ====== LEFT SIDEBAR ====== */
+.menuContainer {
+    width: 260px;
+    background: #1b2430;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.profileContainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.profileContainer img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ccc;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menuButton {
+    background: #273244;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.menuButton:hover {
+    background: #37465c;
+}
+
+.extras {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+/* ====== MAIN DISPLAY ====== */
+.displayContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ====== TOP BAR ====== */
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px 25px;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topBar .leftContent h3 {
+    color: #1b2430;
+    font-weight: 700;
+}
+
+.topBar .rightContent button {
+    padding: 8px 16px;
+    background: #dc3545;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.topBar .rightContent button:hover {
+    background: #b92c3a;
+}
+
+/* ====== CONTENT SECTION ====== */
+.content {
+    display: flex;
+    flex: 1;
+    padding: 20px;
+    gap: 20px;
+    overflow: hidden; /* Prevent the whole content area from scrolling */
+}
+
+/* ====== FILTER PANEL ====== */
+.filterContainer {
+    width: 220px;
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+.filterContainer h3 {
+    margin-bottom: 15px;
+}
+
+.filterContainer button {
+    display: block;
+    width: 100%;
+    background: #ffc107;
+    color: #222;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: background 0.2s;
+}
+
+.filterContainer button:hover {
+    background: #e0a800;
+}
+
+/* Subject filter buttons */
+.filter-btn {
+    background: #f0f0f0;
+    color: #333;
+    padding: 8px;
+    margin-bottom: 8px;
+    text-align: center;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background: #dcdcdc;
+}
+
+.filter-btn.selected {
+    background: #007bff;
+    color: white;
+}
+
+/* ====== RESULTS AREA ====== */
+.textContainer {
+    position: absolute;
+    left: 320px;
+    top: 80px;
+    font-weight: 600;
+}
+
+/* Only this scrolls */
+#resultContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    padding: 0 10px;
+    height: 100%;
+}
+
+/* Custom scrollbar */
+#resultContainer::-webkit-scrollbar {
+    width: 6px;
+}
+#resultContainer::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 5px;
+}
+#resultContainer::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* ====== TUTOR CARD ====== */
+.tutorContainer {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    display: flex;
+    padding: 15px;
+    align-items: flex-start;
+    gap: 15px;
+    transition: transform 0.2s;
+}
+
+.tutorContainer:hover {
+    transform: scale(1.01);
+}
+
+/* Profile section inside tutor card */
+.tutorProfileContainer {
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.tutorProfileContainer img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ddd;
+}
+
+/* Tutor details */
+.tutorContentContainer {
+    flex: 1;
+}
+
+.subjectContainer h4 {
+    color: #007bff;
+    margin-bottom: 5px;
+}
+
+.descriptionContainer p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 10px;
+    line-height: 1.4;
+}
+
+/* Misc info (status + button) */
+.miscContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.miscContainer p {
+    color: #28a745;
+    font-weight: 600;
+}
+
+.miscContainer button {
+    background: #007bff;
+    border: none;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.miscContainer button:hover {
+    background: #0056b3;
+}
+
+/* ====== POP-UP & BLUR BACKGROUND ====== */
+#blurBackground {
+    display: none; /* hidden by default */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(5px); /* blur effect */
+    background-color: rgba(0, 0, 0, 0.4); /* semi-transparent dark overlay */
+    z-index: 100; /* make sure it’s above everything */
+    justify-content: center;
+    align-items: center;
+    display: flex; /* needed for centering the inner div */
+}
+
+/* Pop-up div inside the blur */
+#blurBackground #popUp {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 90%;
+    max-width: 400px;
+}
+
+/* Textarea inside pop-up */
+#blurBackground #popUp textarea {
+    resize: none;
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+/* Send button inside pop-up */
+#blurBackground #popUp button {
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+#blurBackground #popUp button:hover {
+    background-color: #0056b3;
+}
+/* ====== RESPONSIVE DESIGN ====== */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+        overflow: auto;
+    }
+
+    .menuContainer {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .content {
+        flex-direction: column;
+    }
+
+    .filterContainer {
+        width: 100%;
+    }
+
+    #resultContainer {
+        height: auto;
+        max-height: 60vh;
+    }
+}

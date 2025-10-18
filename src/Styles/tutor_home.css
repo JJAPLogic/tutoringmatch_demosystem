@@ -1,0 +1,239 @@
+/* ====== GENERAL RESET ====== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+    background-color: #f6f8fa;
+    color: #333;
+}
+
+/* ====== MAIN LAYOUT ====== */
+body {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ====== LEFT SIDEBAR ====== */
+.menuContainer {
+    width: 260px;
+    background: #1b2430;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.profileContainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    margin-bottom: 30px;
+}
+
+.profileContainer img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #ccc;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menuButton {
+    background: #273244;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.2s;
+}
+
+.menuButton:hover {
+    background: #37465c;
+}
+
+.extras {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #aaa;
+}
+
+/* ====== MAIN DISPLAY ====== */
+.displayContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* ====== TOP BAR ====== */
+.topBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    padding: 15px 25px;
+    border-bottom: 1px solid #ddd;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topBar .leftContent h3 {
+    color: #1b2430;
+    font-weight: 700;
+}
+
+.topBar .rightContent button {
+    padding: 8px 16px;
+    background: #dc3545;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.topBar .rightContent button:hover {
+    background: #b92c3a;
+}
+
+/* ====== TEXT HEADER ====== */
+.textHolder {
+    padding: 15px 25px;
+    font-weight: 600;
+}
+
+.textHolder h1 {
+    color: #1b2430;
+    font-size: 22px;
+}
+
+/* ====== STUDENT REQUEST CARDS REFINED ====== */
+#requestContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* More spacing between cards */
+    overflow-y: auto;
+    padding: 20px 25px;
+    height: 100%;
+}
+
+.studentContainer {
+    display: flex;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08); /* slightly stronger shadow */
+    padding: 20px;
+    align-items: flex-start;
+    gap: 20px; /* more spacing between profile and content */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.studentContainer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+
+.studentProfileContainer {
+    min-width: 160px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* more spacing between image and name */
+    font-weight: 600;
+    color: #333;
+}
+
+.studentProfileContainer img {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #ddd;
+}
+
+.studentContentContainer {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.miscContainer {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* more spacing between status and buttons */
+}
+
+.miscContainer p {
+    color: #28a745;
+    font-weight: 600;
+    margin: 0;
+    min-width: 60px; /* consistent width for "Active" label */
+}
+
+.miscContainer button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+/* Accept button */
+.miscContainer button:nth-child(2) {
+    background: #007bff;
+    color: white;
+}
+.miscContainer button:nth-child(2):hover {
+    background: #0056b3;
+}
+
+/* Decline button */
+.miscContainer button:nth-child(3) {
+    background: #dc3545;
+    color: white;
+}
+.miscContainer button:nth-child(3):hover {
+    background: #b92c3a;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 900px) {
+    body {
+        flex-direction: column;
+        overflow: auto;
+    }
+
+    .menuContainer {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #requestContainer {
+        padding: 10px 15px;
+        height: auto;
+        max-height: 60vh;
+    }
+}
